@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Predictamen de Equivalencias</title>
+<title data-msg="app.title"></title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <header class="top no-print">
-  <div class="brand"><span class="logo" id="logo">⇄</span><div><b>Predictamen de Equivalencias</b><small>Sube las materias del alumno y obtén el dictamen</small></div></div>
+  <div class="brand"><span class="logo" id="logo">⇄</span><div><b data-msg="app.title"></b><small data-msg="app.subtitle"></small><small class="app-version" id="appVersion" aria-label="Versión de la aplicación"></small></div></div>
   <div class="top-actions">
-    <button class="btn ghost" id="btnHistorial">Expedientes guardados</button>
-    <button class="btn ghost" id="btnNuevo">Nuevo</button>
+    <button class="btn ghost" id="btnHistorial" data-msg="header.history"></button>
+    <button class="btn ghost" id="btnNuevo" data-msg="header.new"></button>
   </div>
 </header>
 
@@ -20,17 +20,17 @@
 
   <!-- PASO 1 -->
   <section class="card" id="paso1">
-    <h2><span class="num">1</span> Alumno y carrera destino</h2>
+    <h2><span class="num">1</span> <span data-msg="step.studentPlan"></span></h2>
     <div class="grid">
-      <label>Nombre del aspirante<input id="nombre" placeholder="Ej. Rocío Sánchez Azuara"></label>
-      <label>Tipo de trámite
-        <select id="tramite"><option>Equivalencia</option><option>Reincorporación</option><option>Cambio de Carrera</option></select>
+      <label><span data-msg="field.studentName"></span><input id="nombre" data-msg-placeholder="field.studentNamePlaceholder"></label>
+      <label><span data-msg="field.process"></span>
+        <select id="tramite"><option value="Equivalencia" data-msg="process.equivalence"></option><option value="Reincorporación" data-msg="process.reinstatement"></option><option value="Cambio de Carrera" data-msg="process.careerChange"></option></select>
       </label>
-      <label>Institución de origen<input id="institucion" placeholder="Ej. Universidad Veracruzana"></label>
-      <label>Expediente<input id="expediente"></label>
+      <label><span data-msg="field.originInstitution"></span><input id="institucion" data-msg-placeholder="field.originInstitutionPlaceholder"></label>
+      <label><span data-msg="field.fileNumber"></span><input id="expediente"></label>
     </div>
-    <label class="full">Carrera destino (busca por nombre o RVOE)
-      <input id="buscaPlan" placeholder="Ej. Contaduría mixta, 20232566, Psicología…" autocomplete="off">
+    <label class="full"><span data-msg="field.destinationProgram"></span>
+      <input id="buscaPlan" data-msg-placeholder="field.destinationProgramPlaceholder" autocomplete="off">
     </label>
     <div id="listaPlanes" class="plan-list"></div>
     <div id="planElegido" class="plan-chosen" hidden></div>
@@ -39,29 +39,29 @@
 
   <!-- PASO 2 -->
   <section class="card" id="paso2">
-    <h2><span class="num">2</span> Materias que ya cursó</h2>
+    <h2><span class="num">2</span> <span data-msg="step.courses"></span></h2>
     <div id="drop" class="drop">
-      <input type="file" id="archivo" accept=".xlsx,.xls,.csv,.pdf,.txt,.png,.jpg,.jpeg,.webp,image/*" multiple hidden>
+      <input type="file" id="archivo" accept=".xlsx,.xls,.csv,.pdf,.txt,.png,.jpg,.jpeg,.webp,.gif,.bmp,.heic,.heif,image/*" multiple hidden>
       <div class="drop-icon">⬆</div>
-      <b>Arrastra aquí el kárdex o las boletas</b>
-      <span>Puedes soltar varios archivos a la vez · PDF, foto o captura de pantalla, Excel o CSV · o <a href="#" id="elegirArchivo">elige archivos</a></span>
-      <span>Si llegan más boletas después, súbelas también: se suman a las que ya están.</span>
+      <b data-msg="upload.dropTitle"></b>
+      <span><span data-msg="upload.fileTypes"></span> <a href="#" id="elegirArchivo" data-msg="upload.chooseFiles"></a></span>
+      <span data-msg="upload.moreFiles"></span>
     </div>
     <div class="alt-row">
       <details>
-        <summary>…o pega la lista (una materia por renglón con su calificación)</summary>
-        <textarea id="pegado" rows="6" placeholder="Fundamentos contables 8.5&#10;Derecho mercantil	9&#10;Matemáticas financieras, 7"></textarea>
-        <button class="btn" id="btnPegado">Usar esta lista</button>
+        <summary data-msg="paste.summary"></summary>
+        <textarea id="pegado" rows="6" data-msg-placeholder="paste.placeholder"></textarea>
+        <button class="btn" id="btnPegado" data-msg="paste.use"></button>
       </details>
       <details id="detOrigenIUV">
-        <summary>…o viene de otro plan de nuestra institución (reincorporación / cambio de carrera)</summary>
-        <input id="buscaOrigen" placeholder="Busca el plan de origen por nombre o RVOE" autocomplete="off">
+        <summary data-msg="originPlan.summary"></summary>
+        <input id="buscaOrigen" data-msg-placeholder="originPlan.searchPlaceholder" autocomplete="off">
         <div id="listaOrigen" class="plan-list small"></div>
       </details>
     </div>
     <div id="selExpediente" hidden></div>
     <div class="row-between">
-      <label class="inline">Calificación mínima aprobatoria <input id="minima" type="text" inputmode="decimal" value="6" style="width:5em"></label>
+      <label class="inline"><span data-msg="field.minimumGrade"></span> <input id="minima" type="text" inputmode="decimal" value="6" style="width:5em"></label>
       <span class="muted" id="conteoOrigen"></span>
     </div>
     <div id="tablaOrigen"></div>
@@ -69,10 +69,11 @@
 
   <!-- PASO 3 -->
   <section class="card" id="paso3" hidden>
-    <h2><span class="num">3</span> Revisión de equivalencias</h2>
+    <h2><span class="num">3</span> <span data-msg="step.review"></span></h2>
     <div id="analisis" class="analisis" hidden></div>
     <div id="resultados">
-      <p class="muted">El sistema ya emparejó las materias. Revisa las marcadas en <span class="chip posible">Revisar</span> y cambia lo que haga falta con los botones <b>Elegir materia…</b> y <b>×</b>.</p>
+      <p class="muted" data-msg-html="review.instructions"></p>
+      <p id="semanticStatus" class="muted semantic-status" aria-live="polite" hidden></p>
       <div id="kpis" class="kpis"></div>
       <div id="revision"></div>
       <div id="noUsadas"></div>
@@ -81,16 +82,16 @@
 
   <!-- PASO 4 -->
   <section class="card" id="paso4" hidden>
-    <h2><span class="num">4</span> Dictamen</h2>
+    <h2><span class="num">4</span> <span data-msg="step.decision"></span></h2>
     <div class="grid">
-      <label>Periodo sugerido de ingreso<select id="periodoSug"></select></label>
-      <label>Inicia en<select id="inicio"></select></label>
+      <label><span data-msg="field.suggestedPeriod"></span><select id="periodoSug"></select></label>
+      <label><span data-msg="field.startsAt"></span><select id="inicio"></select></label>
     </div>
     <div class="actions">
-      <button class="btn primary" id="btnImprimir">Imprimir / PDF</button>
-      <button class="btn" id="btnExcel">Descargar Excel</button>
-      <button class="btn" id="btnGuardar">Guardar expediente</button>
-      <button class="btn ghost" id="btnJSON">Exportar JSON (plataforma)</button>
+      <button class="btn primary" id="btnImprimir" data-msg="action.printPdf"></button>
+      <button class="btn" id="btnExcel" data-msg="action.downloadExcel"></button>
+      <button class="btn" id="btnGuardar" data-msg="action.saveFile"></button>
+      <button class="btn ghost" id="btnJSON" data-msg="action.exportJson"></button>
     </div>
   </section>
 </main>
@@ -99,9 +100,20 @@
 <section id="dictamen" class="dictamen"></section>
 
 <dialog id="dlgHistorial">
-  <h3>Expedientes guardados</h3>
+  <h3 data-msg="history.title"></h3>
   <div id="histLista"></div>
-  <div class="actions"><button class="btn" id="btnImportJSON">Importar JSON</button><input type="file" id="fileJSON" accept=".json" hidden><button class="btn ghost" onclick="this.closest('dialog').close()">Cerrar</button></div>
+  <div class="actions"><button class="btn" id="btnImportJSON" data-msg="action.importJson"></button><input type="file" id="fileJSON" accept=".json" hidden><button class="btn ghost" onclick="this.closest('dialog').close()" data-msg="action.close"></button></div>
+</dialog>
+
+<dialog id="dlgDescarga" class="dlg-descarga" aria-labelledby="descargaTitulo" aria-describedby="descargaEstado">
+  <div class="descarga-encabezado">
+    <h3 id="descargaTitulo" data-msg="download.title"></h3>
+    <button type="button" class="descarga-cerrar" id="cerrarDescarga" data-msg-aria="action.close" data-msg-title="action.close">×</button>
+  </div>
+  <p class="descarga-hint" data-msg="download.dismissHint"></p>
+  <p id="descargaEstado" aria-live="polite" data-msg="download.status"></p>
+  <p id="descargaAviso" class="descarga-aviso" aria-live="polite" hidden></p>
+  <div class="descarga-barra" role="progressbar" data-msg-aria="download.progressAria" aria-valuemin="0" aria-valuemax="100"><i></i></div>
 </dialog>
 
 <div id="toast" class="toast"></div>
@@ -111,6 +123,50 @@
 <script src="vendor/pdf.min.js"></script>
 <script src="vendor/pdf.worker.min.js"></script>
 <script src="vendor/ocr/tesseract.min.js"></script>
+<script src="mensajes.js"></script>
+<script>
+  window.ScribeReady = Promise.resolve(false);
+  // file:// keeps the original standalone workflow; Scribe's ESM modules need HTTP(S).
+  if (location.protocol === 'http:' || location.protocol === 'https:') {
+    window.ScribeReady = new Promise(resolve => {
+      const scribeModule = document.createElement('script');
+      scribeModule.type = 'module';
+      scribeModule.src = 'scribe-ocr.js';
+      scribeModule.onload = () => resolve(true);
+      scribeModule.onerror = () => resolve(false);
+      document.head.appendChild(scribeModule);
+    });
+  }
+</script>
+<script type="module">
+  if (location.protocol === 'http:' || location.protocol === 'https:') {
+    window.convertirHeicAImagen = async file => {
+      const { default: heic2any } = await import('heic2any');
+      const converted = await heic2any({ blob: file, toType: 'image/jpeg', quality: 0.94 });
+      return Array.isArray(converted) ? converted[0] : converted;
+    };
+    window.CourseSemanticReady = () => {
+      if (!window.CourseSemanticPromise) {
+        window.CourseSemanticPromise = import('./semantic-matcher.js')
+          .then(({ createCourseSemanticMatcher }) => createCourseSemanticMatcher())
+          .catch(error => {
+            window.CourseSemanticError = error;
+            console.error('Could not load the local semantic matcher:', error);
+            return null;
+          });
+      }
+      return window.CourseSemanticPromise;
+    };
+  }
+</script>
+<script>window.aplicarMensajesIUV(document);</script>
+<script>
+  if (window.desktopApp) {
+    window.desktopApp.getVersion().then(version => {
+      document.getElementById('appVersion').textContent = `v${version}`;
+    }).catch(error => console.error('Could not read the desktop app version:', error));
+  }
+</script>
 <script src="app.js"></script>
 </body>
 </html>

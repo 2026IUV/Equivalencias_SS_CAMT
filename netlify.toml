@@ -1,6 +1,7 @@
 # Solo se publica la carpeta app/ (el Excel, las boletas y herramientas/ no se suben)
 [build]
-  publish = "app"
+  command = "npm run build"
+  publish = "app/dist"
 
 [[headers]]
   for = "/vendor/*"

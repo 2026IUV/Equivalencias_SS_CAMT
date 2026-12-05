@@ -8,7 +8,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 button,input,select,textarea{font:inherit;color:inherit}
 .top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 24px;background:var(--brand);color:#fff}
-.brand{display:flex;gap:12px;align-items:center}.brand small{display:block;opacity:.75;font-size:12px}
+.brand{display:flex;gap:12px;align-items:center}.brand small{display:block;opacity:.75;font-size:12px}.brand .app-version{font-size:11px;opacity:.65}
 .logo{background:#fff;color:var(--brand);font-weight:800;padding:6px 9px;border-radius:8px;letter-spacing:.5px}
 .top .btn.ghost{color:#fff;border-color:rgba(255,255,255,.35)}
 a.btn{text-decoration:none;display:inline-flex;align-items:center}
@@ -58,6 +58,9 @@ td input.falta{border-color:var(--bad);background:var(--badbg)}
 .chip{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
 .chip.eq{background:var(--okbg);color:var(--ok)}
 .chip.posible{background:var(--warnbg);color:var(--warn)}
+.chip.posible.baja{background:#fff0e8;color:#F54B00}
+.semantic-status{margin:8px 0;font-size:12px}
+.semantic-status.error{color:#b42318}
 .chip.pend{background:var(--pendbg);color:var(--pend)}
 .chip.bad{background:var(--badbg);color:var(--bad)}
 .sim{font-size:12px;color:var(--muted)}
@@ -79,6 +82,18 @@ td input.falta{border-color:var(--bad);background:var(--badbg)}
 .toast.show{transform:translateX(-50%) translateY(0)}
 dialog{border:none;border-radius:14px;padding:20px;width:min(640px,92vw);box-shadow:0 20px 50px rgba(0,0,0,.25)}
 dialog::backdrop{background:rgba(15,23,42,.4)}
+.dlg-descarga{width:min(360px,calc(100vw - 32px));padding:20px 22px}
+.descarga-encabezado{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.dlg-descarga h3{margin:0 0 6px;font-size:16px}
+.descarga-cerrar{flex:none;border:0;border-radius:6px;background:transparent;color:var(--muted);cursor:pointer;font-size:22px;line-height:1;padding:0 4px}
+.descarga-cerrar:hover{background:#eef2f8;color:var(--ink)}
+.dlg-descarga .descarga-hint{margin:0 0 10px;font-size:12px}
+.dlg-descarga p{margin:0 0 14px;color:var(--muted);font-size:13px}
+.dlg-descarga .descarga-aviso{margin-top:-4px;padding:8px 10px;border:1px solid #f0d9a8;border-radius:8px;background:var(--warnbg);color:#805b1a;overflow-wrap:anywhere}
+.descarga-barra{height:8px;background:#e6edf7;border-radius:99px;overflow:hidden}
+.descarga-barra i{display:block;width:40%;height:100%;background:linear-gradient(90deg,var(--brand2),#5a9be0);border-radius:99px;animation:descarga 1s ease-in-out infinite alternate}
+.dlg-descarga.completo .descarga-barra i{width:100%;animation:none}
+@keyframes descarga{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
 .hist-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
 #selExpediente{margin:8px 0}
 
@@ -116,6 +131,7 @@ tr.fila-manual td:first-child input{border-left:3px solid #8f93e6}
 .sel-cal{font-weight:700;color:var(--brand)}
 .sel-sim{height:6px;background:#e6edf7;border-radius:99px;overflow:hidden}
 .sel-sim i{display:block;height:100%;background:var(--ok)}
+.sel-sim.baja i{background:#F54B00}
 .sel-sim.vacia{background:none}
 .sel-vacio{padding:14px;color:var(--muted);font-size:14px}
 .sel-pie{border-top:1px solid var(--line);padding:6px 12px;font-size:11.5px;color:var(--muted);background:#fafcff}
@@ -141,7 +157,7 @@ tr.fila-manual td:first-child input{border-left:3px solid #8f93e6}
 .an-log li.an-eq span{color:var(--ok)} .an-log li.an-rev span{color:var(--warn)} .an-log li.an-sin span{color:var(--muted)}
 @keyframes entra{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .aparece{animation:entra .35s ease both}
-@media (prefers-reduced-motion: reduce){.spinner{animation-duration:2s}.aparece,.an-log li{animation:none}}
+@media (prefers-reduced-motion: reduce){.spinner{animation-duration:2s}.descarga-barra i{animation:none}.aparece,.an-log li{animation:none}}
 
 /* ---------- Dictamen (vista impresión) ---------- */
 .dictamen{display:none}
@@ -182,6 +198,8 @@ tr.fila-manual td:first-child input{border-left:3px solid #8f93e6}
 .dictamen .d-cal{text-align:center;font-weight:700}
 .dictamen .d-tabla:not(.d-nousadas) td:last-child{white-space:nowrap;font-size:8.8px}
 .dictamen .d-cursar{color:#8a93a6;font-style:italic}
+.dictamen .d-origen-list{margin:0;padding-left:13px}
+.dictamen .d-origen-list li{margin:0}
 .dictamen .d-tag{font-size:7.5px;color:#b7791f;border:1px solid #f0d9a8;border-radius:3px;padding:0 3px;white-space:nowrap}
 .dictamen .d-regu{display:inline-block;background:#fdf3e1;color:#9a6312;font-weight:700;border-radius:3px;padding:0 4px}
 .dictamen .d-nousadas th{background:#dfe7f3;color:#16345f}
